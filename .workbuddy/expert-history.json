@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "sessions": {
+    "b1efa129f1894278a915de856c3c8315": [
+      {
+        "expertId": "TrendResearcher",
+        "name": "风向标",
+        "profession": "行业趋势专家",
+        "avatarUrl": "https://acc-1258344699.cos.accelerate.myqcloud.com/workbuddy/experts/avatars/06-Product/TrendResearcher/TrendResearcher.png",
+        "promptUrl": "https://acc-1258344699.cos.accelerate.myqcloud.com/workbuddy/experts/experts/06-Product/TrendResearcher/TrendResearcher_zh.md",
+        "usedAt": 1776329244360,
+        "industryId": "06-Product"
+      }
+    ]
+  },
+  "lastUpdated": 1776332357654
+}

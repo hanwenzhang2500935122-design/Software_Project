@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>需求分析报告 · 校园二手交易平台 · v1.2</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-light: #818CF8;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --text-light: #64748B;
+      --border: #E2E8F0;
+      --success: #059669;
+      --warning: #D97706;
+      --danger: #DC2626;
+      --badge-bonus: #7C3AED;
+      --shadow: 0 4px 24px rgba(0,0,0,0.06);
+      --shadow-hover: 0 8px 32px rgba(0,0,0,0.10);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px; }
+
+    /* ========== 顶部横幅 ========== */
+    .hero {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%);
+      color: white;
+      padding: 48px 24px 56px;
+      text-align: center;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+    .hero .meta { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-size: 13px; opacity: 0.9; margin-top: 12px; }
+    .hero .meta span { background: rgba(255,255,255,0.15); padding: 3px 12px; border-radius: 12px; }
+    .hero .desc { max-width: 600px; margin: 16px auto 0; font-size: 14px; opacity: 0.85; }
+
+    /* ========== 固定导航 ========== */
+    nav {
+      position: sticky;
+      top: 0;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    nav .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 16px;
+    }
+    nav .nav-inner::-webkit-scrollbar { display: none; }
+    nav a {
+      display: block;
+      padding: 14px 14px;
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 13.5px;
+      white-space: nowrap;
+      border-bottom: 2.5px solid transparent;
+      transition: all 0.2s;
+    }
+    nav a:hover { color: var(--primary); }
+    nav a.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+    /* ========== 主内容区 ========== */
+    main { max-width: 900px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    h2 {
+      font-size: 21px;
+      margin: 48px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      scroll-margin-top: 70px; /* 跳过固定导航栏 */
+    }
+    h2 .num { background: var(--primary); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+
+    h3 { font-size: 16.5px; margin: 24px 0 12px; color: var(--text); scroll-margin-top: 70px; }
+    h4 { font-size: 15px; margin: 18px 0 10px; color: #475569; font-weight: 600; scroll-margin-top: 70px; }
+
+    p { margin-bottom: 12px; }
+    ul, ol { padding-left: 24px; margin-bottom: 12px; }
+    li { margin-bottom: 4px; }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+    /* ========== 通用卡片 ========== */
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: var(--shadow-hover); }
+    .card h3 { margin-top: 0; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px; }
+
+    /* ========== 信息提示框 ========== */
+    .info-box {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      border-left: 4px solid;
+    }
+    .info-box.design { background: #EFF6FF; border-color: var(--primary); color: #1E40AF; }
+    .info-box.note { background: #FFFBEB; border-color: var(--warning); color: #92400E; }
+    .info-box.success { background: #ECFDF5; border-color: var(--success); color: #065F46; }
+
+    /* ========== 表格 ========== */
+    .table-wrap { overflow-x: auto; margin-bottom: 16px; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: white; }
+    thead { background: #F1F5F9; }
+    th { padding: 10px 14px; text-align: left; font-weight: 600; color: #475569; border-bottom: 2px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #F8FAFC; }
+
+    /* ========== 优先级徽章 ========== */
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 11.5px; font-weight: 600; }
+    .badge.p0 { background: #FEE2E2; color: #991B1B; }
+    .badge.p1 { background: #FEF3C7; color: #92400E; }
+    .badge.p2 { background: #DBEAFE; color: #1E40AF; }
+    .badge.bonus { background: #EDE9FE; color: #5B21B6; }
+    .badge.basic { background: #F0FDF4; color: #166534; }
+
+    /* ========== 功能卡片 ========== */
+    .func-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      border-left: 4px solid var(--primary);
+      transition: all 0.2s;
+    }
+    .func-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+    .func-card .func-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .func-card .func-id { font-weight: 700; color: var(--primary); font-size: 14px; }
+    .func-card .func-title { font-weight: 600; font-size: 15px; flex: 1; }
+    .func-card table td:first-child { font-weight: 600; color: #475569; width: 100px; white-space: nowrap; }
+
+    /* ========== 旅程卡片 ========== */
+    .journey-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .journey-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--primary);
+    }
+    .journey-card.buyer::before { background: var(--success); }
+    .journey-card.admin::before { background: var(--warning); }
+    .journey-card.dual::before { background: var(--badge-bonus); }
+    .journey-card .journey-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+    .journey-card .journey-flow {
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.9;
+      color: #334155;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      white-space: pre-wrap;
+    }
+
+    /* ========== 系统概览 ASCII ========== */
+    .ascii-box {
+      background: #1E293B;
+      color: #94A3B8;
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 12.5px;
+      line-height: 1.8;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .ascii-box .highlight { color: #7C3AED; font-weight: 700; }
+
+    /* ========== 状态机 ========== */
+    .state-flow {
+      background: #1E293B;
+      color: #E2E8F0;
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 2;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+
+    /* ========== 里程碑时间轴 ========== */
+    .timeline { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      position: relative;
+      padding-bottom: 20px;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 24px;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .timeline-item:nth-child(2) .timeline-dot { background: #7C3AED; }
+    .timeline-item:nth-child(3) .timeline-dot { background: #059669; }
+    .timeline-item:nth-child(4) .timeline-dot { background: #D97706; }
+    .timeline-content { flex: 1; background: white; border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; font-size: 14px; }
+    .timeline-content strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+    /* ========== Mermaid 图表 ========== */
+    .mermaid { background: #FAFBFF; border: 1.5px solid #C7D2FE; border-radius: 12px; padding: 24px 16px; margin-bottom: 20px; text-align: center; overflow-x: auto; min-height: 200px; }
+    svg.mermaid { max-width: 100%; }
+    svg.mermaid .edgePath .path { stroke: #4F46E5 !important; stroke-width: 2.5px !important; fill: none !important; }
+    svg.mermaid .edgePath.uml-class-header-group .path { stroke: #4F46E5 !important; }
+    svg.mermaid .marker polygon { stroke: #4F46E5 !important; fill: #4F46E5 !important; }
+    svg.mermaid .marker path  { stroke: #4F46E5 !important; fill: #4F46E5 !important; }
+    svg.mermaid text { fill: #1E293B !important; font-size: 12px !important; font-family: inherit !important; }
+    svg.mermaid .cluster rect { fill: #EEF2FF !important; stroke: #818CF8 !important; stroke-width: 1.5px !important; }
+    svg.mermaid .cluster span { fill: #1E293B !important; font-weight: 600 !important; }
+    svg.mermaid .node rect, svg.mermaid .node circle { stroke-width: 1.5px !important; }
+
+    /* ========== 参考标准 ========== */
+    .ref-box { background: #F1F5F9; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-size: 13.5px; color: #475569; margin: 16px 0; }
+
+    /* ========== 目录卡片 ========== */
+    .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 16px 0 32px; }
+    .toc-item { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-size: 14px; transition: all 0.2s; }
+    .toc-item:hover { border-color: var(--primary); color: var(--primary); box-shadow: var(--shadow); }
+    .toc-num { background: var(--primary); color: white; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+    /* ========== 章节编号 ========== */
+    .sec-label { display: inline-block; background: #EEF2FF; color: var(--primary); border-radius: 6px; padding: 2px 10px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+
+    /* ========== 插图说明 ========== */
+    .diagram-note { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 12px 16px; font-size: 13.5px; color: #1E40AF; margin: 14px 0; }
+    .diagram-note ul { margin: 6px 0 0 20px; }
+    .diagram-note li { margin-bottom: 3px; }
+    .diagram-note strong { font-weight: 700; }
+
+    /* ========== 角色/模块区块 ========== */
+    .role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 16px 0; }
+    .role-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .role-card .role-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .role-card table { margin: 0; }
+    .role-card td { padding: 4px 0; font-size: 13.5px; border: none; }
+    .role-card td:first-child { color: var(--text-light); width: 60px; white-space: nowrap; }
+
+    /* ========== 价值主张卡片 ========== */
+    .value-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
+    .value-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    .value-card .value-title { font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+    .value-card .value-desc { font-size: 13.5px; color: var(--text-light); }
+
+    /* ========== 底部回顶 ========== */
+    .back-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(79,70,229,0.35);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .back-top:hover { background: var(--primary-light); transform: translateY(-2px); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 32px 16px 40px; }
+      .hero h1 { font-size: 22px; }
+      main { padding: 24px 12px 80px; }
+      h2 { font-size: 18px; }
+      .card-grid, .role-grid, .value-grid { grid-template-columns: 1fr; }
+      .toc-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 顶部横幅 -->
+<div class="hero">
+  <div class="badge">📋 需求分析报告 · SRS</div>
+  <h1>校园二手交易平台</h1>
+  <p class="desc">面向高校在校学生的专属二手交易微信小程序 · 软件需求规格说明书</p>
+  <div class="meta">
+    <span>📌 项目编号：SRS-2026-001</span>
+    <span>📅 v1.2 · 2026-04-23</span>
+    <span>🏷️ 微信小程序</span>
+  </div>
+</div>
+
+<!-- 固定导航 -->
+<nav>
+  <div class="nav-inner">
+    <a href="#sec1">引言</a>
+    <a href="#sec2">项目背景</a>
+    <a href="#sec3">服务对象</a>
+    <a href="#sec4">功能需求</a>
+    <a href="#sec5">非功能需求</a>
+    <a href="#sec6">系统约束</a>
+    <a href="#sec7">用户旅程</a>
+    <a href="#sec8">商业模式</a>
+  </div>
+</nav>
+
+<!-- 主内容 -->
+<main>
+
+  <!-- ===== 一、引言 ===== -->
+  <h2 id="sec1"><span class="num">一</span>引言</h2>
+
+  <div class="card">
+    <h3>1.1 编写目的</h3>
+    <p>本文档为《校园二手交易平台（微信小程序）》的软件需求规格说明书（SRS），旨在：</p>
+    <ul>
+      <li>清晰定义系统的服务对象、功能边界与非功能指标；</li>
+      <li>为后续概要设计、详细设计、数据设计及代码实现提供依据；</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>1.2 术语定义</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>术语</th><th>定义</th></tr></thead>
+        <tbody>
+          <tr><td><strong>普通用户</strong></td><td>完成微信登录注册后的在校学生，天然同时具备"发布商品"与"购买商品"两种能力，无需选择角色</td></tr>
+          <tr><td><strong>卖家行为</strong></td><td>用户发布商品、管理商品、处理购买请求时所进行的操作（不代表独立角色）</td></tr>
+          <tr><td><strong>买家行为</strong></td><td>用户浏览商品、发起购买请求、确认收货时所进行的操作（不代表独立角色）</td></tr>
+          <tr><td><strong>管理员</strong></td><td>负责平台运营管理、内容审核的管理人员</td></tr>
+          <tr><td><strong>商品</strong></td><td>用户发布的二手闲置物品信息条目</td></tr>
+          <tr><td><strong>交易</strong></td><td>用户发起购买请求并最终完成或取消的全过程</td></tr>
+          <tr><td><strong>信誉分</strong></td><td>交易双方互评后累积的信用评分，与账号绑定，买卖共用同一分数</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>1.3 文档范围</h3>
+    <p>本文档覆盖系统的全部功能需求（含基础功能与高级功能）、非功能需求、系统约束及商业模式分析。</p>
+  </div>
+
+  <!-- ===== 二、项目背景与概述 ===== -->
+  <h2 id="sec2"><span class="num">二</span>项目背景与概述</h2>
+
+  <div class="card">
+    <h3>2.1 背景</h3>
+    <p>大学校园内存在大量闲置物品（教材、数码设备、生活用品等），每学期学生入学、毕业、换宿舍等场景均会产生集中的二手交易需求。然而，目前校园内缺乏专属、安全、易用的二手交易渠道，学生往往依赖朋友圈、贴吧或通用二手平台，存在以下痛点：</p>
+    <ul>
+      <li>信息发布分散，难以触达目标买家；</li>
+      <li>不同学校、不同地区用户混杂，匹配效率低；</li>
+      <li>缺乏交易状态管理，容易产生纠纷；</li>
+      <li>通用平台（如闲鱼）无学生身份认证，信任门槛较高。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>2.2 项目定位</h3>
+    <p>构建一款<strong>面向高校在校学生的专属二手交易微信小程序</strong>，依托微信生态降低使用门槛，提供商品发布、买卖撮合、交易管理的完整闭环，促进校园闲置资源高效流通。</p>
+  </div>
+
+
+  <!-- ===== 三、服务对象与利益相关方 ===== -->
+  <h2 id="sec3"><span class="num">三</span>服务对象与利益相关方</h2>
+
+  <div class="card">
+    <h3>3.1 核心服务对象</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>角色</th><th>人群特征</th><th>核心诉求</th><th>使用场景</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>普通用户（在校学生）</strong></td>
+            <td>同时具备发布商品与购买商品两种能力，无需区分角色，按需使用各功能</td>
+            <td>快速发布闲置商品、低价购入所需商品、顺利完成交易</td>
+            <td>毕业前出售、入学采购、日常换购、书籍转让</td>
+          </tr>
+          <tr>
+            <td><strong>管理员</strong></td>
+            <td>平台运营维护人员（学生组织或学校授权）</td>
+            <td>维护平台内容健康、保障交易秩序、获取运营数据</td>
+            <td>日常内容审核、用户投诉处理、数据分析</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box design">
+      <strong>💡 设计说明</strong>：本系统不设"买家"与"卖家"角色区分。所有完成注册的在校学生均为"普通用户"，其用户界面<strong>同时包含浏览购买与发布商品两套功能</strong>。用户需要购买时直接浏览商品列表；需要出售时点击"发布商品"即可，系统不要求用户在注册或使用过程中显式声明当前身份。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3.2 用户画像</h3>
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="role-title">👤 典型用户 A — 大四学长/学姐</div>
+        <table>
+          <tr><td>场景</td><td>发布商品</td></tr>
+          <tr><td>需求</td><td>毕业前需要处理大量教材、电子设备、生活用品</td></tr>
+          <tr><td>操作</td><td>点击"发布商品"按钮，填写信息后直接提交，无需任何角色设置步骤</td></tr>
+        </table>
+      </div>
+      <div class="role-card">
+        <div class="role-title">🛒 典型用户 B — 大一新生</div>
+        <table>
+          <tr><td>场景</td><td>购买商品</td></tr>
+          <tr><td>需求</td><td>入学时需要大量物品，预算有限</td></tr>
+          <tr><td>操作</td><td>直接浏览商品列表，按类别和价格筛选后发起购买请求，无需关心"自己是买家"</td></tr>
+        </table>
+      </div>
+      <div class="role-card">
+        <div class="role-title">🔄 典型用户 C — 在校学生</div>
+        <table>
+          <tr><td>场景</td><td>买卖并行</td></tr>
+          <tr><td>需求</td><td>同一时期正在出售教材，也在寻找二手耳机</td></tr>
+          <tr><td>操作</td><td>"我的"页面同时查看"我发布的"与"我参与的交易"，信誉评分统一展示</td></tr>
+        </table>
+      </div>
+      <div class="role-card">
+        <div class="role-title">🛡️ 典型管理员 — 学生会运营负责人</div>
+        <table>
+          <tr><td>职责</td><td>定期审核商品、处理举报、查看数据、开展活动推广</td></tr>
+          <tr><td>入口</td><td>小程序内管理员专属管理后台</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 四、功能需求 ===== -->
+  <h2 id="sec4"><span class="num">四</span>功能需求</h2>
+
+  <!-- 4.1 优先级矩阵 -->
+  <div class="card">
+    <h3>4.1 功能需求总览（优先级矩阵）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>功能模块</th><th>编号</th><th>功能名称</th><th>优先级</th><th>性质</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>账号认证</td><td>F01</td><td>微信授权登录与账号注册</td><td><span class="badge p0">P0-必须</span></td><td><span class="badge basic">基础功能</span></td></tr>
+          <tr><td>账号认证</td><td>F02</td><td>密码修改（微信账号绑定）</td><td><span class="badge p0">P0-必须</span></td><td><span class="badge basic">基础功能</span></td></tr>
+          <tr><td>用户管理</td><td>F03</td><td>用户信息注册与登记</td><td><span class="badge p0">P0-必须</span></td><td><span class="badge basic">基础功能</span></td></tr>
+          <tr><td>用户管理</td><td>F04</td><td>管理员用户封禁/解封</td><td><span class="badge p1">P1-应该</span></td><td><span class="badge basic">基础功能</span></td></tr>
+          <tr><td>商品管理</td><td>F05</td><td>用户发布商品</td><td><span class="badge p0">P0-必须</span></td><td><span class="badge basic">基础功能</span></td></tr>
+          <tr><td>商品管理</td><td>F06</td><td>商品增删改查与状态管理</td><td><span class="badge p0">P0-必须</span></td><td><span class="badge basic">基础功能</span></td></tr>
+          <tr><td>商品管理</td><td>F07</td><td>商品浏览与分类筛选</td><td><span class="badge p0">P0-必须</span></td><td><span class="badge basic">基础功能</span></td></tr>
+          <tr><td>商品管理</td><td>F08</td><td>管理员商品审核与强制下架</td><td><span class="badge p1">P1-应该</span></td><td><span class="badge basic">基础功能</span></td></tr>
+          <tr><td>交易管理</td><td>F09</td><td>发起购买请求</td><td><span class="badge p0">P0-必须</span></td><td><span class="badge basic">基础功能</span></td></tr>
+          <tr><td>交易管理</td><td>F10</td><td>处理交易请求（确认/拒绝）</td><td><span class="badge p0">P0-必须</span></td><td><span class="badge basic">基础功能</span></td></tr>
+          <tr><td>交易管理</td><td>F11</td><td>交易状态全程记录与追踪</td><td><span class="badge p0">P0-必须</span></td><td><span class="badge basic">基础功能</span></td></tr>
+          <tr><td>数据统计</td><td>F12</td><td>按日/周/月统计报表</td><td><span class="badge p2">P2-可以</span></td><td><span class="badge bonus">高级功能</span></td></tr>
+          <tr><td>AI 辅助</td><td>F13</td><td>商品标题优化与描述自动生成</td><td><span class="badge p2">P2-可以</span></td><td><span class="badge bonus">高级功能</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4.8 用例图（提前展示） -->
+  <div class="card">
+    <h3>系统总体用例图（UML）</h3>
+    <p>本用例图基于 F01–F11 的功能模块，清晰展示三类参与方（普通用户、管理员、系统自动化）与各用例之间的交互关系及权限边界。普通用户无需区分身份，所有交易类功能均可按需访问。</p>
+    <div class="mermaid">
+graph LR
+    U([普通用户])
+    A([管理员])
+    S([系统自动化])
+
+    subgraph SYS[校园二手交易平台]
+        subgraph AUTH[账号认证模块]
+            F01[F01 微信授权登录与账号注册]
+            F02[F02 密码修改]
+        end
+        subgraph USER[用户管理模块]
+            F03[F03 用户信息注册与登记]
+            F04[F04 用户封禁与解封]
+        end
+        subgraph ITEM[商品管理模块]
+            F05[F05 发布商品]
+            F06[F06 商品增删改查与状态管理]
+            F07[F07 商品浏览筛选与搜索]
+            F08[F08 商品审核与强制下架]
+        end
+        subgraph TRADE[交易管理模块]
+            F09[F09 发起购买请求]
+            F10[F10 处理交易请求]
+            F11[F11 交易状态记录与追踪]
+        end
+        F11A[超时自动取消交易请求]
+    end
+
+    U --> F01
+    U --> F02
+    U --> F03
+    U --> F05
+    U --> F06
+    U --> F07
+    U --> F09
+    U --> F10
+    U --> F11
+
+    A --> F04
+    A --> F08
+    A --> F11
+
+    S --> F11A
+    F11A -.->|触发| F11
+
+    F05 -.->|include| F06
+    F09 -.->|include| F11
+    F10 -.->|include| F11
+    </div>
+    <div class="diagram-note">
+      <ul>
+        <li><strong>实线箭头</strong>：参与者与用例之间的关联关系，表示该角色可触发或使用该功能；</li>
+        <li><strong>虚线箭头</strong>：用例之间的包含（include）或触发关系，表示某用例执行时必然包含或触发另一用例；</li>
+        <li>普通用户对"发布商品"与"浏览购买"功能<strong>不设角色门槛</strong>，均可直接使用；</li>
+        <li>管理员拥有独立的"用户封禁/解封"与"商品审核"专属权限，普通用户不可访问；</li>
+        <li>"超时自动取消交易"为系统内部自动化逻辑，无需人工触发。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4.2 账号与认证 -->
+  <div class="card">
+    <h3>4.2 账号与认证模块（F01、F02）</h3>
+    <p><strong>模块目标</strong>：确保用户身份真实，与微信生态深度绑定，降低注册门槛。</p>
+
+    <div class="func-card">
+      <div class="func-header">
+        <span class="func-id">F01</span>
+        <span class="func-title">微信授权登录与账号注册</span>
+        <span class="badge p0">P0</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><td>描述</td><td>用户通过微信授权一键登录，首次登录需补充学号、昵称、联系方式等校园信息完成注册</td></tr>
+          <tr><td>前置条件</td><td>用户已安装微信，并授权小程序获取微信账号基本信息</td></tr>
+          <tr><td>主流程</td><td>① 进入小程序 → ② 点击"微信登录" → ③ 微信授权弹窗 → ④ 首次登录补充信息 → ⑤ 进入主界面</td></tr>
+          <tr><td>异常流程</td><td>拒绝授权时提示"需要授权才能使用"，可重新触发授权；网络异常时提示重试</td></tr>
+          <tr><td>验收标准</td><td>新用户注册全程操作步骤 ≤ 5 步，完成时间 ≤ 2 分钟</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="func-card">
+      <div class="func-header">
+        <span class="func-id">F02</span>
+        <span class="func-title">密码修改</span>
+        <span class="badge p0">P0</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><td>描述</td><td>已绑定微信账号的用户可在"个人中心"修改平台登录密码</td></tr>
+          <tr><td>前置条件</td><td>用户已完成注册并绑定微信</td></tr>
+          <tr><td>主流程</td><td>个人中心 → 账号安全 → 修改密码 → 输入新密码并确认 → 保存成功</td></tr>
+          <tr><td>验收标准</td><td>密码修改后立即生效；支持密码强度提示（弱/中/强）</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.3 用户管理 -->
+  <div class="card">
+    <h3>4.3 用户管理模块（F03、F04）</h3>
+    <p><strong>模块目标</strong>：管理用户基本信息与平台权限，系统<strong>不区分买家/卖家角色</strong>，所有普通用户拥有相同的功能权限。</p>
+
+    <div class="func-card">
+      <div class="func-header">
+        <span class="func-id">F03</span>
+        <span class="func-title">用户信息注册与登记</span>
+        <span class="badge p0">P0</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>功能</th><th>描述</th><th>面向对象</th></tr></thead>
+          <tbody>
+            <tr><td>账号注册</td><td>首次微信登录后补充学号、昵称、联系方式，完成注册，<strong>无角色选择步骤</strong></td><td>所有用户</td></tr>
+            <tr><td>基本信息登记</td><td>填写学校、专业、昵称、联系方式（手机/微信号）</td><td>所有用户</td></tr>
+            <tr><td>信誉评分展示</td><td>个人主页展示历史信誉分与评价记录，买卖行为共用同一分数</td><td>所有用户</td></tr>
+            <tr><td>个人主页</td><td>统一展示"我发布的商品"与"我参与的交易"，无需区分发布者/购买者入口</td><td>所有用户</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="func-card">
+      <div class="func-header">
+        <span class="func-id">F04</span>
+        <span class="func-title">管理员用户管理</span>
+        <span class="badge p1">P1</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>功能</th><th>描述</th></tr></thead>
+          <tbody>
+            <tr><td>用户列表查看</td><td>管理员可查看全部注册用户，支持按角色/状态筛选</td></tr>
+            <tr><td>用户封禁</td><td>对违规用户执行封禁，封禁期间无法登录与发布</td></tr>
+            <tr><td>用户解封</td><td>对已封禁用户进行解封操作</td></tr>
+            <tr><td>举报处理</td><td>查看用户投诉举报，做出处理决定</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.4 商品发布与管理 -->
+  <div class="card">
+    <h3>4.4 商品发布与管理模块（F05、F06、F07、F08）</h3>
+    <p><strong>模块目标</strong>：所有登录用户均可随时发布商品或浏览购买，系统不区分角色，用户按需使用相应功能入口，管理员维护内容质量。</p>
+
+    <div class="func-card">
+      <div class="func-header">
+        <span class="func-id">F05</span>
+        <span class="func-title">用户发布商品</span>
+        <span class="badge p0">P0</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><td>必填字段</td><td>商品名称、类别（教材/电子/生活/服装/其他）、成色（全新/九成新/八成新及以下）、价格、至少1张图片</td></tr>
+          <tr><td>选填字段</td><td>商品详细描述、联系方式偏好（微信/电话/平台消息）</td></tr>
+          <tr><td>前置条件</td><td>用户已完成微信登录，无需额外角色验证</td></tr>
+          <tr><td>主流程</td><td>发布入口 → 填写商品信息 → 上传图片 → 提交审核 → 等待审核通过 → 商品上架</td></tr>
+          <tr><td>验收标准</td><td>发布操作步骤 ≤ 6 步；图片上传支持最多 9 张；提交后进入"审核中"状态</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="func-card">
+      <div class="func-header">
+        <span class="func-id">F06</span>
+        <span class="func-title">商品增删改查与状态管理</span>
+        <span class="badge p0">P0</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>功能</th><th>描述</th><th>操作者</th></tr></thead>
+          <tbody>
+            <tr><td>编辑商品</td><td>修改已发布商品的名称、描述、价格、图片等信息</td><td>卖家</td></tr>
+            <tr><td>下架商品</td><td>主动将商品标记为下架（已售出或不想出售）</td><td>卖家</td></tr>
+            <tr><td>删除商品</td><td>永久删除已下架商品的记录</td><td>卖家</td></tr>
+            <tr><td>商品状态</td><td>在售 / 保留中 / 已售出 / 已下架，系统自动/手动更新</td><td>系统/卖家</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="func-card">
+      <div class="func-header">
+        <span class="func-id">F07</span>
+        <span class="func-title">商品浏览与分类筛选</span>
+        <span class="badge p0">P0</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>功能</th><th>描述</th></tr></thead>
+          <tbody>
+            <tr><td>首页商品流</td><td>展示最新上架商品，按发布时间倒序排列</td></tr>
+            <tr><td>分类浏览</td><td>按商品类别（教材/电子/生活等）分类展示</td></tr>
+            <tr><td>多条件筛选</td><td>同时支持按类别、价格区间（自定义上下限）、发布时间段过滤</td></tr>
+            <tr><td>关键词搜索</td><td>对商品名称和描述进行全文模糊匹配搜索</td></tr>
+            <tr><td>商品详情页</td><td>展示商品全部图片、成色、价格、卖家信誉分、联系方式</td></tr>
+            <tr><td>收藏功能</td><td>收藏感兴趣商品，在"我的收藏"中集中查看</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="func-card">
+      <div class="func-header">
+        <span class="func-id">F08</span>
+        <span class="func-title">管理员商品管理</span>
+        <span class="badge p1">P1</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>功能</th><th>描述</th></tr></thead>
+          <tbody>
+            <tr><td>商品审核队列</td><td>待审核商品列表，显示提交时间与商品预览</td></tr>
+            <tr><td>审核通过</td><td>审核通过后商品正式上架</td></tr>
+            <tr><td>审核拒绝</td><td>填写拒绝原因，通知卖家修改后重新提交</td></tr>
+            <tr><td>强制下架</td><td>对已上架的违规商品执行强制下架，同步通知卖家</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.5 交易模块 -->
+  <div class="card">
+    <h3>4.5 商品交易模块（F09、F10、F11）</h3>
+    <p><strong>模块目标</strong>：实现买卖双方的交易请求闭环，并记录完整交易状态。</p>
+
+    <h4>交易状态机</h4>
+    <div class="state-flow">
+<pre>               买家发起购买
+[在售] ─────────────────────► [待确认]
+                                   │
+              卖家确认交易 ◄────────┘
+                  │
+                  ▼
+             [交易中（线下交付）]
+                  │
+         交易完成（双方确认）
+                  │
+                  ▼
+              [已完成] ──────► 双方互评 ──► 信誉分更新
+
+[待确认] ──► 买家/卖家取消 ──► [已取消]</pre>
+    </div>
+
+    <div class="func-card">
+      <div class="func-header">
+        <span class="func-id">F09</span>
+        <span class="func-title">发起购买请求</span>
+        <span class="badge p0">P0</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><td>触发条件</td><td>在商品详情页点击"我想要"</td></tr>
+          <tr><td>主流程</td><td>点击购买 → 系统检查商品是否仍在售 → 生成交易请求 → 通知卖家 → 商品状态变为"保留中"</td></tr>
+          <tr><td>限制</td><td>同一买家对同一商品只能有一条进行中的请求</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="func-card">
+      <div class="func-header">
+        <span class="func-id">F10</span>
+        <span class="func-title">处理交易请求（确认/拒绝）</span>
+        <span class="badge p0">P0</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>功能</th><th>描述</th></tr></thead>
+          <tbody>
+            <tr><td>确认交易</td><td>卖家同意后，交易状态变为"交易中"，双方可查看对方联系方式</td></tr>
+            <tr><td>拒绝/取消</td><td>卖家拒绝请求，商品恢复"在售"状态，通知买家</td></tr>
+            <tr><td>超时自动取消</td><td>卖家 48 小时未响应，系统自动取消请求，商品恢复在售</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="func-card">
+      <div class="func-header">
+        <span class="func-id">F11</span>
+        <span class="func-title">交易状态全程记录与追踪</span>
+        <span class="badge p0">P0</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>功能</th><th>描述</th></tr></thead>
+          <tbody>
+            <tr><td>交易列表</td><td>买家"我的购买"、卖家"我的出售"中均可查看历史订单</td></tr>
+            <tr><td>状态可视化</td><td>清晰展示当前交易状态与操作时间节点</td></tr>
+            <tr><td>交易完成确认</td><td>线下交付后，双方各自点击"确认完成"，交易进入评价环节</td></tr>
+            <tr><td>交易评价</td><td>交易完成后，双方可对对方进行 1~5 星评价并留言</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.6 数据统计 -->
+  <div class="card">
+    <h3>4.6 数据统计与报表模块（F12）<span class="badge bonus" style="margin-left:8px;">高级功能</span></h3>
+    <p><strong>模块目标</strong>：为管理员和运营方提供平台运营数据支撑，辅助运营决策。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>统计维度</th><th>指标</th><th>时间粒度</th></tr></thead>
+        <tbody>
+          <tr><td>商品发布</td><td>发布总量、各类别占比</td><td>日 / 周 / 月</td></tr>
+          <tr><td>交易成交</td><td>成交笔数、成交率（成交/发布比）</td><td>日 / 周 / 月</td></tr>
+          <tr><td>热门商品</td><td>浏览量 TOP10 商品、收藏量 TOP10</td><td>周 / 月</td></tr>
+          <tr><td>用户活跃</td><td>新注册用户数、日活跃用户（DAU）</td><td>日 / 周 / 月</td></tr>
+          <tr><td>自定义查询</td><td>支持指定任意起止日期范围的数据筛选</td><td>自定义</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4.7 AI 辅助 -->
+  <div class="card">
+    <h3>4.7 AI 智能辅助模块（F13）<span class="badge bonus" style="margin-left:8px;">高级功能</span></h3>
+    <p><strong>模块目标</strong>：降低卖家发布商品的文字撰写门槛，提升商品信息质量。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>功能</th><th>描述</th></tr></thead>
+        <tbody>
+          <tr><td>商品标题优化</td><td>卖家输入简单描述，AI 生成更吸引买家的标准化商品标题</td></tr>
+          <tr><td>商品描述自动生成</td><td>根据商品类别、成色、用户输入的关键词自动生成完整商品描述文案</td></tr>
+          <tr><td>定价建议</td><td>参考平台同类商品历史成交价，给出合理价格区间建议</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== 五、非功能性需求 ===== -->
+  <h2 id="sec5"><span class="num">五</span>非功能性需求</h2>
+
+  <div class="card">
+    <h3>5.1 性能需求</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>指标</th><th>要求</th></tr></thead>
+        <tbody>
+          <tr><td>页面加载时间</td><td>首页商品列表加载时间 ≤ 2 秒（4G 网络环境）</td></tr>
+          <tr><td>并发支持</td><td>系统支持至少 500 名用户同时在线</td></tr>
+          <tr><td>图片上传</td><td>单张图片上传完成时间 ≤ 5 秒（图片大小 ≤ 5MB）</td></tr>
+          <tr><td>搜索响应</td><td>关键词搜索结果返回时间 ≤ 1 秒</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>5.2 安全性需求</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>类型</th><th>要求</th></tr></thead>
+        <tbody>
+          <tr><td>数据传输</td><td>所有接口使用 HTTPS 加密传输</td></tr>
+          <tr><td>用户隐私</td><td>联系方式仅在交易确认后对双方可见，其他用户不可见</td></tr>
+          <tr><td>账号安全</td><td>依托微信授权登录，防止第三方暴力破解</td></tr>
+          <tr><td>内容安全</td><td>商品图片和文字经过合规检测，过滤违禁内容（违禁品、违规图片等）</td></tr>
+          <tr><td>数据合规</td><td>遵守《个人信息保护法》，用户数据收集须明确告知范围与用途，支持注销删除</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>5.3 可用性需求</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>类型</th><th>要求</th></tr></thead>
+        <tbody>
+          <tr><td>易用性</td><td>符合微信小程序设计规范（WeUI）；新用户无需任何培训，5 分钟内完成首次使用</td></tr>
+          <tr><td>界面适配</td><td>适配主流 iOS / Android 手机屏幕尺寸</td></tr>
+          <tr><td>无障碍</td><td>关键操作按钮尺寸 ≥ 44×44pt，字体大小 ≥ 14px</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>5.4 可靠性需求</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>指标</th><th>要求</th></tr></thead>
+        <tbody>
+          <tr><td>系统可用率</td><td>≥ 99.5%（月统计）</td></tr>
+          <tr><td>数据持久性</td><td>交易数据不允许丢失；商品信息本地缓存支持断网浏览</td></tr>
+          <tr><td>错误处理</td><td>所有表单提交失败均有明确的错误提示，操作可回退</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>5.5 可维护性需求</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>类型</th><th>要求</th></tr></thead>
+        <tbody>
+          <tr><td>架构规范</td><td>前后端分离架构，接口遵循 RESTful 规范</td></tr>
+          <tr><td>代码规范</td><td>符合微信小程序官方代码规范，模块化拆分，单文件不超过 500 行</td></tr>
+          <tr><td>可扩展性</td><td>新增商品类别、用户角色等扩展操作无需重构核心逻辑</td></tr>
+          <tr><td>日志记录</td><td>关键操作（发布、交易、封禁）均有操作日志，保留 90 天</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== 六、系统约束 ===== -->
+  <h2 id="sec6"><span class="num">六</span>系统约束</h2>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>约束类型</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>平台约束</strong></td><td>系统为微信小程序，须遵守微信开放平台相关规范与审核要求</td></tr>
+          <tr><td><strong>用户范围</strong></td><td>面向高校在校学生，建议通过学校邮箱或学号校验身份（可选实现）</td></tr>
+          <tr><td><strong>技术约束</strong></td><td>登录必须使用微信官方 Login API；前端框架建议使用微信原生或 Taro/UniApp</td></tr>
+          <tr><td><strong>内容约束</strong></td><td>不得发布违禁物品（管制刀具、仿冒品、违禁药品等），违规内容将被强制下架</td></tr>
+          <tr><td><strong>地理约束</strong></td><td>当前版本定位单一校园，用户间线下自提，不涉及快递物流功能</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== 七、核心用户旅程 ===== -->
+  <h2 id="sec7"><span class="num">七</span>核心用户旅程</h2>
+
+  <div class="info-box design">
+    <strong>💡 设计原则</strong>：用户登录后直接进入统一主界面，无需选择角色。主界面同时提供"浏览商品"与"发布商品"两个核心入口，用户按当前需求自由选择操作路径。
+  </div>
+
+  <div class="journey-card">
+    <div class="journey-title">📦 7.1 发布商品旅程（出售闲置物品时）</div>
+    <div class="journey-flow">① 微信一键登录 → 完善基本资料（学号/昵称/联系方式）
+        ↓
+② 主界面点击"发布商品"
+        ↓
+③ 填写商品信息（名称/类别/成色/价格） → 上传图片
+        ↓
+④ 提交审核 → 等待管理员审核通过（预计 < 24h）
+        ↓
+⑤ 商品上架，等待其他用户浏览与购买请求
+        ↓
+⑥ 收到购买请求通知 → 查看对方信息 → 选择确认或拒绝
+        ↓
+⑦ 确认后获取买方联系方式 → 约定线下交付时间地点
+        ↓
+⑧ 线下交付完成 → 点击"确认完成" → 互相评价</div>
+  </div>
+
+  <div class="journey-card buyer">
+    <div class="journey-title">🛒 7.2 购买商品旅程（寻找所需物品时）</div>
+    <div class="journey-flow">① 微信一键登录（已注册用户直接进入主界面）
+        ↓
+② 浏览首页商品流 / 按类别筛选 / 搜索关键词
+        ↓
+③ 进入商品详情页，查看图片、成色、价格、发布者信誉
+        ↓
+④ 点击"我想要"发起购买请求 → 等待对方确认
+        ↓
+⑤ 对方确认后获取联系方式 → 约定线下交付
+        ↓
+⑥ 线下取货完成 → 点击"确认完成" → 互相评价</div>
+  </div>
+
+  <div class="journey-card admin">
+    <div class="journey-title">🛡️ 7.3 管理员旅程</div>
+    <div class="journey-flow">① 登录管理后台（小程序内管理员专属入口）
+        ↓
+② 查看商品审核队列 → 逐一审核新提交商品（通过 / 拒绝）
+        ↓
+③ 处理用户举报 → 核查违规行为 → 封禁账号或强制下架商品
+        ↓
+④ 查看数据报表 → 分析平台运营趋势 → 调整运营策略</div>
+  </div>
+
+  <div class="journey-card dual">
+    <div class="journey-title">🔄 7.4 买卖并行旅程（同时出售与购买时）</div>
+    <div class="journey-flow">① 微信一键登录 → 直接进入主界面
+        ↓
+② 个人中心同时展示：
+        - 我发布的商品（在售 / 审核中 / 已售出 / 已下架）
+        - 我参与的交易（待确认 / 交易中 / 已完成 / 已取消）
+        - 统一信誉评分（所有交易行为共用）
+        ↓
+③ 任意时刻均可：
+        - 新建商品发布（主界面"发布商品"按钮）
+        - 浏览并购买其他商品（主界面商品列表）
+        - 同时处理多笔交易（发布方与购买方行为互不干扰）</div>
+  </div>
+
+  <!-- ===== 八、商业模式与盈利路径 ===== -->
+  <h2 id="sec8"><span class="num">八</span>商业模式与盈利路径</h2>
+
+  <div class="info-box note">
+    <strong>📌 说明</strong>：当前版本定位为校园公益互助平台，以下盈利模式可在获得稳定用户规模后逐步引入。
+  </div>
+
+  <div class="card">
+    <h3>8.1 核心价值主张</h3>
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="value-title">🛒 买家价值</div>
+        <div class="value-desc">以低于市场价的价格获得二手商品，减少在校生活开支</div>
+      </div>
+      <div class="value-card">
+        <div class="value-title">💰 卖家价值</div>
+        <div class="value-desc">闲置物品快速变现，同学间交易信任度更高、门槛更低</div>
+      </div>
+      <div class="value-card">
+        <div class="value-title">🏫 学校价值</div>
+        <div class="value-desc">促进校园二手资源循环，支持绿色校园与可持续发展理念</div>
+      </div>
+      <div class="value-card">
+        <div class="value-title">🚀 平台价值</div>
+        <div class="value-desc">低边际成本撮合交易，随用户规模增长实现规模经济效应</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>8.2 近期盈利方案（用户量 &lt; 5000）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>盈利模式</th><th>实现方式</th><th>预期效果</th></tr></thead>
+        <tbody>
+          <tr><td><strong>交易服务费</strong></td><td>每笔成交交易收取 1%~3% 手续费（可由买家或卖家承担，可配置）</td><td>随交易量线性增长，基础收入来源</td></tr>
+          <tr><td><strong>商品置顶推广</strong></td><td>卖家支付小额费用（如 1~5 元/天）将商品置顶到列表首位，提升曝光</td><td>低门槛、转化率高，适合急于出售的卖家</td></tr>
+          <tr><td><strong>付费会员服务</strong></td><td>月费会员享有：无限发布数量（免费用户限 5 件）、免交易手续费、优先客服通道</td><td>稳定订阅收入，提升高频用户留存</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>8.3 中期扩展方案（用户量 &gt; 5000）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>盈利模式</th><th>实现方式</th></tr></thead>
+        <tbody>
+          <tr><td><strong>校园精准广告</strong></td><td>向学校周边商家（奶茶店、文具店、打印店、健身房）出售精准广告位</td></tr>
+          <tr><td><strong>品牌联合活动</strong></td><td>与学校合作举办二手义卖节、绿色积分兑换等主题活动，争取学校资金支持</td></tr>
+          <tr><td><strong>数据报告出售</strong></td><td>对脱敏后的校园消费行为数据进行分析，向校方或商家出售消费洞察报告</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>8.4 盈利路径总结</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">1</div>
+        <div class="timeline-content">
+          <strong>阶段一 · 冷启动</strong>
+          免费引流 → 积累用户口碑 → 建立信任
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2</div>
+        <div class="timeline-content">
+          <strong>阶段二 · 变现启动</strong>
+          引入置顶推广 + 轻量交易手续费
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">3</div>
+        <div class="timeline-content">
+          <strong>阶段三 · 规模增长</strong>
+          推出会员体系 + 校园广告变现
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">4</div>
+        <div class="timeline-content">
+          <strong>阶段四 · 生态扩展</strong>
+          数据服务 + 品牌合作 + 跨校复制
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 参考标准 -->
+  <div class="ref-box">
+    📖 参考标准：GB/T 8567-2006《软件文档管理指南》、IEEE Std 1016-2009
+  </div>
+
+  <div style="text-align:center; color: var(--text-light); font-size: 13px; margin-top: 40px; padding-bottom: 20px;">
+    <em>文档版本 v1.2 · 最后更新：2026-04-23 · 校园二手交易平台需求分析报告</em>
+  </div>
+
+</main>
+
+<!-- 回顶按钮 -->
+<a href="#" class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  // Mermaid 初始化
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#EEF2FF',
+      primaryTextColor: '#1E293B',
+      primaryBorderColor: '#818CF8',
+      lineColor: '#4F46E5',
+      edgeLabelBackground: '#F0EDFF',
+      secondaryColor: '#F1F5F9',
+      tertiaryColor: '#F8FAFC',
+    },
+    flowchart: { htmlLabels: true, curve: 'basis', nodeSpacing: 50, rankSpacing: 50 },
+    stroke: '#4F46E5',
+    strokeWidth: 2
+  });
+  mermaid.run();
+
+  // 导航高亮：基于滚动位置，激活视口最顶部可见的 h2
+  const sections = document.querySelectorAll('h2[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  function updateActiveNav() {
+    const scrollTop = window.scrollY + 80; // 导航栏高度 + 余量
+    let currentId = null;
+    sections.forEach(h2 => {
+      if (h2.offsetTop <= scrollTop) {
+        currentId = h2.id;
+      }
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav(); // 初始化
+</script>
+</body>
+</html>
